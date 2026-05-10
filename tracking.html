@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Pengiriman - SITTA UT-Daerah</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Bagian Atas & Menu Navigasi -->
+  <header class="app-header">
+    <a href="dashboard.html" class="brand-logo">
+      <img src="img/logo-ut.png" alt="Logo UT" style="width: 40px; height: auto;">
+      SITTA UT
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="stok.html" class="nav-link">Info Bahan Ajar</a></li>
+        <li><a href="tracking.html" class="nav-link active">Tracking DO</a></li>
+        <li class="dropdown" id="navLaporan">
+          <a href="#" class="nav-link">Laporan ▾</a>
+          <div class="dropdown-menu">
+            <a href="#" onclick="showNotification('Fitur Monitoring Progress sedang dalam pengembangan', 'success'); return false;" class="dropdown-item">Monitoring Progress DO Bahan Ajar</a>
+            <a href="#" onclick="showNotification('Fitur Rekap Bahan Ajar sedang dalam pengembangan', 'success'); return false;" class="dropdown-item">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li><a href="histori.html" class="nav-link">Histori Transaksi</a></li>
+        <li><a href="index.html" class="btn btn-primary" style="padding: 0.5rem 1rem; width: auto;" onclick="localStorage.removeItem('user_name')">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Isi Halaman Utama -->
+  <main class="main-content">
+    
+    <div style="margin-bottom: 2rem;">
+      <h1>Lacak Pengiriman</h1>
+      <p style="color: var(--text-muted);">Masukkan Nomor Delivery Order (DO) untuk melihat status pengiriman paket.</p>
+    </div>
+
+    <!-- Kotak Pencarian -->
+    <form class="search-box" onsubmit="searchDO(event)">
+      <div class="form-group">
+        <input type="text" id="doNumber" class="form-control" placeholder="Contoh DO: 2023001234 atau 2023005678" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: auto;">Cari DO</button>
+    </form>
+
+    <!-- Pesan Error -->
+    <div id="trackingError" class="hidden">
+      <div style="background: rgba(231, 76, 60, 0.1); border-left: 4px solid var(--danger); padding: 1.5rem; border-radius: 8px;">
+        <h3 style="color: var(--danger); margin-bottom: 0.5rem;">Nomor DO Tidak Ditemukan</h3>
+        <p>Maaf, data pengiriman dengan Nomor DO tersebut tidak ada dalam sistem kami. Silakan periksa kembali nomor DO Anda.</p>
+      </div>
+    </div>
+
+    <!-- Hasil Pencarian -->
+    <div id="trackingResult" class="hidden">
+      <div style="background: var(--white); border-radius: 12px; box-shadow: var(--shadow-sm); padding: 2rem;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+          <div>
+            <h2 id="resName" style="color: var(--primary-blue); margin-bottom: 0.5rem;">Nama Mahasiswa</h2>
+            <p><span class="badge badge-success" id="resStatus">Status</span></p>
+          </div>
+          <div style="text-align: right;">
+            <p style="margin-bottom: 0.3rem;"><strong style="color: var(--text-muted);">Ekspedisi:</strong> <span id="resExpedition"></span></p>
+            <p style="margin-bottom: 0.3rem;"><strong style="color: var(--text-muted);">Tanggal Kirim:</strong> <span id="resDate"></span></p>
+            <p style="margin-bottom: 0.3rem;"><strong style="color: var(--text-muted);">Kode Paket:</strong> <span id="resPackage"></span></p>
+            <p><strong style="color: var(--text-muted);">Total:</strong> <strong id="resTotal" style="color: var(--text-dark);"></strong></p>
+          </div>
+        </div>
+
+        <h3>Riwayat Perjalanan (Timeline)</h3>
+        <div class="timeline" id="timelineContainer">
+          <!-- Data riwayat perjalanan akan dimasukkan lewat JS -->
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

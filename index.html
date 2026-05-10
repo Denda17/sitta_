@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Pemesanan Bahan Ajar UT</title>
+  <meta name="description" content="Aplikasi Pemesanan Bahan Ajar Universitas Terbuka">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-bg">
+
+  <div class="glass-card">
+    <div class="text-center" style="margin-bottom: 2rem;">
+      <img src="img/logo-ut.png" alt="Logo Universitas Terbuka" style="width: 80px; margin-bottom: 1rem;">
+      <h2 class="text-primary">SITTA UT-Daerah</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Sistem Informasi Tracking & Transaksi Bahan Ajar</p>
+    </div>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" class="form-control" placeholder="Masukkan email UT anda" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" class="form-control" placeholder="Masukkan password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Login</button>
+      
+      <div class="form-actions">
+        <button type="button" class="btn-link" onclick="openModal('forgotPasswordModal')">Lupa Password?</button>
+        <button type="button" class="btn-link" onclick="openModal('registerModal')">Daftar Akun</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Popup Lupa Password -->
+  <div id="forgotPasswordModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('forgotPasswordModal')">&times;</button>
+      <h3>Lupa Password</h3>
+      <p style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">Masukkan email Anda untuk mengatur ulang password.</p>
+      <form onsubmit="mockSubmit(event, 'forgotPasswordModal', 'Link reset password telah dikirim ke email Anda.')">
+        <div class="form-group">
+          <input type="email" class="form-control" placeholder="Email terdaftar" required>
+        </div>
+        <button type="submit" class="btn btn-accent">Kirim Link</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Popup Daftar Akun -->
+  <div id="registerModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+      <h3>Daftar Akun Baru</h3>
+      <p style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">Isi data diri Anda di bawah ini.</p>
+      <form onsubmit="mockSubmit(event, 'registerModal', 'Pendaftaran berhasil. Silakan login.')">
+        <div class="form-group">
+          <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+        </div>
+        <div class="form-group">
+          <input type="email" class="form-control" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+          <input type="password" class="form-control" placeholder="Password Baru" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Daftar Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Panggil file JS -->
+  <script src="data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

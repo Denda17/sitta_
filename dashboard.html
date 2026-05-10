@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SITTA UT-Daerah</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Bagian Atas & Menu Navigasi -->
+  <header class="app-header">
+    <a href="dashboard.html" class="brand-logo">
+      <img src="img/logo-ut.png" alt="Logo UT" style="width: 40px; height: auto;">
+      SITTA UT
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li><a href="stok.html" class="nav-link">Info Bahan Ajar</a></li>
+        <li><a href="tracking.html" class="nav-link">Tracking DO</a></li>
+        <li class="dropdown" id="navLaporan">
+          <a href="#" class="nav-link">Laporan ▾</a>
+          <div class="dropdown-menu">
+            <a href="#" onclick="showNotification('Fitur Monitoring Progress sedang dalam pengembangan', 'success'); return false;" class="dropdown-item">Monitoring Progress DO Bahan Ajar</a>
+            <a href="#" onclick="showNotification('Fitur Rekap Bahan Ajar sedang dalam pengembangan', 'success'); return false;" class="dropdown-item">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li><a href="histori.html" class="nav-link">Histori Transaksi</a></li>
+        <li><a href="index.html" class="btn btn-primary" style="padding: 0.5rem 1rem; width: auto;" onclick="localStorage.removeItem('user_name')">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Isi Halaman Utama -->
+  <main class="main-content">
+    
+    <div style="margin-bottom: 2rem;">
+      <h1 id="greeting">Selamat Datang!</h1>
+      <p style="color: var(--text-muted);">Sistem Informasi Tracking & Transaksi Bahan Ajar</p>
+    </div>
+
+    <!-- Kotak-kotak Menu -->
+    <div class="dashboard-grid">
+      
+      <a href="stok.html" class="nav-card">
+        <div class="card-icon">📚</div>
+        <h3>Informasi Bahan Ajar</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Lihat dan kelola data stok bahan ajar yang tersedia di gudang.</p>
+      </a>
+
+      <a href="tracking.html" class="nav-card">
+        <div class="card-icon">🚚</div>
+        <h3>Tracking Pengiriman</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Lacak status pengiriman paket bahan ajar mahasiswa via Ekspedisi.</p>
+      </a>
+
+      <div class="nav-card" id="cardLaporan">
+        <div class="card-icon">📊</div>
+        <h3>Laporan Rekap</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Monitoring progress DO dan Rekap histori transaksi bahan ajar.</p>
+        <button class="btn btn-accent" style="margin-top: 1rem;" onclick="showNotification('Fitur Laporan sedang dalam pengembangan', 'success')">Buka Laporan</button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
